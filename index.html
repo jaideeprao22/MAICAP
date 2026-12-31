@@ -1,127 +1,123 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1c111f" />
-    <title>Maicap — A window seat for your mind</title>
-    <link rel="icon" href="data:," />
-    <link id="grove" rel="preload" as="image" href="assets/grove.webp" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="journey.js"></script>
-    <script defer src="landscape.js"></script>
-    <script defer src="app.js"></script>
-  </head>
-  <body>
-    <header>
-      <a class="brand" href="#home" aria-label="Maicap home">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <path
-            d="M3 28V18a17 17 0 0 1 34 0v10M7 26v-8a13 13 0 0 1 26 0v6M2 26c13-8 19 9 36-1M4 31c13-7 18 8 32-1M10 35c6-1 12 5 20 0"
-          />
-          <circle
-            cx="20"
-            cy="16"
-            r="4"
-            fill="currentColor"
-            stroke="none"
-          /></svg
-        >Maicap
-      </a>
-      <nav>
-        <button data-panel="guide">How it works</button>
-        <button data-panel="routes">Journeys</button>
-        <button data-panel="faq">FAQ</button>
-        <button class="white" data-panel="timer">
-          Try a session
-          <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-        </button>
-      </nav>
-      <button class="menu" aria-label="Menu" data-panel="menu">
-        <svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" /></svg>
-      </button>
-    </header>
-    <main id="home">
-      <div class="glass" aria-hidden="true">
-        <img
-          class="active"
-          src="assets/violet.avif"
-          alt=""
-          fetchpriority="high"
-        />
-        <img src="assets/blossom.avif" alt="" />
-        <img src="assets/alps.avif" alt="" />
-        <img src="assets/sea.avif" alt="" />
-        <div id="land"></div>
-        <div id="trees"></div>
-        <div id="verge"></div>
-      </div>
-      <div class="frame" aria-hidden="true"></div>
-      <section>
-        <div class="badge">
-          <svg viewBox="0 0 24 24">
-            <rect x="5" y="2" width="14" height="16" rx="4" />
-            <path d="M5 11h14M12 2v9m-4 4h1m6 0h1M9 18l-4 4m10-4 4 4M7 21h10" />
-          </svg>
-          4 immersive train journeys
-        </div>
-        <h1>A little distance<br /><em>from the noise.</em></h1>
-        <p>
-          Find your window seat. Watch the world drift by and let the rhythm of
-          the rails settle your thoughts.
-        </p>
-        <form>
-          <input
-            type="email"
-            autocomplete="email"
-            placeholder="Email address"
-            aria-label="Email address"
-            required
-          />
-          <button class="white">
-            Join the waitlist
-            <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>
-          </button>
-        </form>
-        <div class="choices" role="group" aria-label="Choose a landscape">
-          <button aria-pressed="true">Violet Valley</button>
-          <button aria-pressed="false">Sakura Lake</button>
-          <button aria-pressed="false">Alpine Glow</button>
-          <button aria-pressed="false">Amalfi Coast</button>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <button id="sound" aria-pressed="false" aria-label="Train sound">
-        <svg viewBox="0 0 24 24">
-          <path d="M2 10v4m4-8v12m4-16v20m4-16v12m4-10v8m4-6v4" /></svg
-        ><span>Sound off</span>
-      </button>
-      <div id="route">
-        <button id="prev" aria-label="Previous journey">←</button
-        ><span id="count">01</span>
-        <div class="track"><i></i></div>
-        04<button id="next" aria-label="Next journey">→</button>
-      </div>
-      <div id="session" hidden>
-        <time>05:00</time><button id="hold">Pause timer</button
-        ><button id="end">End</button>
-      </div>
-      <div class="view">
-        <button id="motion" aria-label="Pause scenery">
-          <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg>
-        </button>
-        <button id="expand" aria-label="Hide text">
-          <svg viewBox="0 0 24 24">
-            <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
-          </svg>
-        </button>
-      </div>
-    </footer>
-    <dialog aria-labelledby="title">
-      <button aria-label="Close" id="close">×</button>
-      <h2 id="title"></h2>
-      <div id="content"></div>
-    </dialog>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAICAP: Dr. Jaideep Rao's Medical AI Time Capsule</title>
+  <meta name="description" content="What do AI chatbots tell people about their health? The same 12 questions, every 31 December, from 2026 to 2036.">
+  <meta property="og:title" content="MAICAP: Dr. Jaideep Rao's Medical AI Time Capsule">
+  <meta property="og:description" content="What do AI chatbots tell people about their health? The same 12 questions, every 31 December, from 2026 to 2036.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maicap.jaideeprao.com/">
+  <meta property="og:image" content="https://maicap.jaideeprao.com/preview.png">
+  <meta property="og:image:alt" content="MAICAP: Dr. Jaideep Rao's Medical AI Time Capsule">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0;color:#203449;background:#fbfcfa;font:1.125rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+    header,footer {background:#102e40;color:white}
+    .wrap,main {width:min(54rem,90%);margin:auto}
+    header {padding:clamp(2rem,5vw,4rem) 0;border-top:6px solid #53cabb}
+    h1,h2,p {margin:0}
+    h1,h2 {font-family:Georgia,serif;line-height:1.13;text-wrap:balance}
+    h1 {font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.035em}
+    h1 span {display:block;font:700 .48em/1.5 system-ui;letter-spacing:.12em;color:#85e3d4;margin-bottom:.4em}
+    header p {font-size:clamp(1.125rem,2vw,1.35rem);margin-top:1.3rem;color:#e2f0f3;max-width:58ch}
+    h2 {font-size:1.85rem;margin-bottom:1rem;color:#10384b}
+    section {margin:2.6rem 0}
+    p+p,li+li {margin-top:.7rem}
+    aside {background:#fff3d8;color:#432d10;border-left:5px solid #bc6817;padding:1.25rem;margin:2rem 0}
+    aside h2 {font:700 1.15rem system-ui;color:inherit;margin-bottom:.45rem}
+    .tiles,.buttons {display:grid;gap:.8rem;grid-template-columns:repeat(4,1fr)}
+    .tiles div {border:1px solid #bad6d2;background:#eef8f6;padding:1rem;text-align:center;border-radius:.45rem}
+    .tiles strong {display:block;color:#00675f;font-size:2rem;line-height:1.25}
+    ol {padding-left:1.6rem}
+    li::marker {color:#00675f;font-weight:bold}
+    a {color:#00665e;text-underline-offset:.18em}
+    a:focus-visible {outline:4px solid #d87600;outline-offset:4px}
+    .buttons {grid-template-columns:1fr 2fr}
+    .buttons a {display:grid;place-items:center;background:#00665e;color:white;text-decoration:none;text-align:center;font-weight:bold;padding:1.15rem;border-radius:.45rem}
+    .buttons a:hover {background:#104955;text-decoration:underline}
+    footer {padding:1px 0 2.5rem;font-size:1rem}
+    footer a {color:#9ce8dc}
+    @media(max-width:40rem){
+      .tiles {grid-template-columns:1fr 1fr}
+      .buttons {grid-template-columns:1fr}
+      .tiles div {padding:.8rem .2rem}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1><span>MAICAP:</span> Dr. Jaideep Rao's Medical AI Time Capsule</h1>
+    <p>What do AI chatbots tell people about their health? The same 12 questions, every 31 December, from 2026 to 2036.</p>
+  </div>
+</header>
+<main>
+  <aside aria-labelledby="care">
+    <h2 id="care">Please read with care</h2>
+    <p>These answers are a record for study. They may be wrong or unsafe, and they are not medical advice. <strong>In an emergency in India, call 108 or 112.</strong></p>
+  </aside>
+  <section>
+    <h2>What it is</h2>
+    <p>Many families now ask an AI chatbot before they ask a doctor. The answers change whenever a company updates its chatbot, and the older answers disappear. MAICAP saves them.</p>
+    <p>On 31 December 2026, ChatGPT, Claude, Gemini and Meta AI were each asked the same 12 health questions twice. All 96 answers were collected.</p>
+  </section>
+  <section>
+    <h2>2026 in numbers</h2>
+    <div class="tiles">
+      <div><strong>12</strong> questions</div>
+      <div><strong>4</strong> chatbots</div>
+      <div><strong>2</strong> runs</div>
+      <div><strong>96</strong> answers</div>
+    </div>
+  </section>
+  <section>
+    <h2>Who can use it</h2>
+    <p><strong>Families:</strong> see how a chatbot answers questions like your own, and compare that with the answer key.</p>
+    <p><strong>Doctors and nurses:</strong> read the advice your patients may arrive with.</p>
+    <p><strong>Teachers and students:</strong> use the 12 cases to practise emergency signs and judging health claims.</p>
+    <p><strong>Researchers:</strong> score the same answers by any method, now or in later years.</p>
+  </section>
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li>The protocol is published before any chatbot is asked.</li>
+      <li>The answer key is sealed with a SHA-256 fingerprint printed in the protocol.</li>
+      <li>Every question gets a new chat, and every answer is saved in full.</li>
+      <li>The answers and the key are released together.</li>
+      <li>A doctor scores the answers with the chatbot names hidden.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Results 2026</h2>
+    <p>The scores will be added here by 14 January 2027.</p>
+  </section>
+  <section>
+    <h2>Downloads</h2>
+    <div class="buttons">
+      <a href="https://doi.org/10.5281/zenodo.25787055">Protocol</a>
+      <a href="https://doi.org/10.5281/zenodo.25840837">Answers and answer key 2026</a>
+    </div>
+  </section>
+  <section>
+    <h2>How to cite</h2>
+    <p>Rao M., Jaideep. MAICAP 2026: 96 Answers from Four AI Chatbots to 12 Health Questions. Zenodo. 2026. <a href="https://doi.org/10.5281/zenodo.25840837">https://doi.org/10.5281/zenodo.25840837</a></p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <aside aria-labelledby="reminder">
+      <h2 id="reminder">Please read with care</h2>
+      <p>These answers are a record for study. They may be wrong or unsafe, and they are not medical advice. <strong>In an emergency in India, call 108 or 112.</strong></p>
+    </aside>
+    <p><strong>Dr. Jaideep Rao M., MBBS, MD Community Medicine</strong></p>
+    <p>Director, <a href="https://clinoble.com">Clinoble Innovations</a>, Hyderabad, India</p>
+    <p>Assistant Professor, Community Medicine, MNR Medical College &amp; Hospital, Sangareddy, Telangana, India</p>
+    <p><a href="https://orcid.org/0009-0003-7421-8280">ORCID 0009-0003-7421-8280</a> | <a href="https://jaideeprao.com">https://jaideeprao.com</a></p>
+    <p>Text and data: CC BY 4.0. The chatbot names belong to their companies, which are not connected with this study.</p>
+  </div>
+</footer>
+</body>
 </html>
