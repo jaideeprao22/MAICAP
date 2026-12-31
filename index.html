@@ -23,7 +23,7 @@
   <body>
     <div class="hero">
     <header>
-      <a class="brand" href="#home" aria-label="Maicap home">
+      <a class="brand" href="#home" aria-label="MAICAP home">
         <svg viewBox="0 0 40 40" aria-hidden="true">
           <path
             d="M3 28V18a17 17 0 0 1 34 0v10M7 26v-8a13 13 0 0 1 26 0v6M2 26c13-8 19 9 36-1M4 31c13-7 18 8 32-1M10 35c6-1 12 5 20 0"
@@ -35,16 +35,16 @@
             fill="currentColor"
             stroke="none"
           /></svg
-        >Maicap
+        >MAICAP
       </a>
       <nav>
         <button data-panel="guide">How it works</button>
-        <button data-panel="routes">Journeys</button>
+        <button data-panel="routes">In numbers</button>
         <button data-panel="faq">FAQ</button>
-        <button class="white" data-panel="timer">
-          Try a session
+        <a class="white" href="https://doi.org/10.5281/zenodo.25840837">
+          Read the answers
           <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-        </button>
+        </a>
       </nav>
       <button class="menu" aria-label="Menu" data-panel="menu">
         <svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" /></svg>
@@ -80,7 +80,7 @@
           <a class="white" href="https://doi.org/10.5281/zenodo.25840837">Read the 2026 answers <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
           <a href="https://doi.org/10.5281/zenodo.25787055">Read the protocol</a>
         </div>
-        <div class="choices" role="group" aria-label="Choose a landscape">
+        <div class="choices" role="group" aria-label="Choose a view">
           <button aria-pressed="true">12 questions</button>
           <button aria-pressed="false">4 chatbots</button>
           <button aria-pressed="false">96 answers</button>
@@ -95,14 +95,10 @@
         ><span>Sound off</span>
       </button>
       <div id="route">
-        <button id="prev" aria-label="Previous journey">←</button
+        <button id="prev" aria-label="Previous view">←</button
         ><span id="count">01</span>
         <div class="track"><i></i></div>
-        04<button id="next" aria-label="Next journey">→</button>
-      </div>
-      <div id="session" hidden>
-        <time>05:00</time><button id="hold">Pause timer</button
-        ><button id="end">End</button>
+        04<button id="next" aria-label="Next view">→</button>
       </div>
       <div class="view">
         <button id="motion" aria-label="Pause scenery">

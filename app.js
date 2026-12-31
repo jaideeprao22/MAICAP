@@ -255,7 +255,7 @@ dialog.addEventListener("click", (e) => {
 const panels = {
   menu: () =>
     panel(
-      "Maicap",
+      "MAICAP",
       $("nav").innerHTML.replaceAll(
         "<button data-",
         "<button class='row' data-",
@@ -268,7 +268,7 @@ const panels = {
     ),
   routes: () =>
     panel(
-      "Journeys",
+      "In numbers",
       choices
         .map(
           (btn, i) =>
@@ -281,16 +281,24 @@ const panels = {
       "Questions",
       [
         [
-          "Do I need to sign up?",
-          "No. All four journeys and the session timer work without an account.",
+          "Is this medical advice?",
+          "No. It is a record of what chatbots said. Some answers may be wrong or unsafe. In an emergency in India, call 108 or 112.",
         ],
         [
-          "Can I switch off motion?",
-          "Yes. Use the pause control at the bottom right. Your device’s reduced motion setting also starts the journey paused.",
+          "Which chatbots were asked?",
+          "ChatGPT, Claude, Gemini and Meta AI, on 31 December 2026, from India.",
         ],
         [
-          "What happens when a session ends?",
-          "The train sounds stop and the page returns with a brief completion message.",
+          "Where are the questions and the right answers?",
+          "In the answer key, published with all 96 answers on Zenodo.",
+        ],
+        [
+          "When will the results come?",
+          "By 14 January 2027, on this page and on Zenodo.",
+        ],
+        [
+          "What happens next year?",
+          "The same 12 questions are asked again on 31 December 2027, and every year until 2036.",
         ],
       ]
         .map(
@@ -298,74 +306,14 @@ const panels = {
         )
         .join(""),
     ),
-  timer: () =>
-    panel(
-      "Take a moment",
-      `<p>${choices[current].textContent} · Choose your session length</p>` +
-        [5, 10, 25]
-          .map(
-            (n) =>
-              `<button class="row" data-minutes="${n}">${n} minutes</button>`,
-          )
-          .join(""),
-    ),
 };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  const { panel, scene, minutes } = b.dataset;
+  const { panel, scene } = b.dataset;
   if (panel) panels[panel]();
   if (scene !== undefined) {
     choose(Number(scene));
     dialog.close();
   }
-  if (minutes) {
-    dialog.close();
-    start(Number(minutes));
-  }
 });
-let deadline, remaining, tick;
-function update() {
-  remaining = Math.max(0, deadline - Date.now());
-  const s = Math.ceil(remaining / 1000);
-  $("time").textContent = [Math.floor(s / 60), s % 60]
-    .map((n) => String(n).padStart(2, "0"))
-    .join(":");
-  if (!s) finish(true);
-}
-function start(minutes) {
-  clearInterval(tick);
-  $("#route").hidden = true;
-  $("#session").hidden = false;
-  $("#hold").textContent = "Pause timer";
-  clearView(true);
-  deadline = Date.now() + minutes * 60000;
-  tick = setInterval(update, 250);
-  update();
-  $("#hold").focus({ preventScroll: true });
-}
-$("#hold").onclick = () => {
-  if (tick) {
-    clearInterval(tick);
-    tick = null;
-    $("#hold").textContent = "Resume";
-  } else {
-    deadline = Date.now() + remaining;
-    tick = setInterval(update, 250);
-    $("#hold").textContent = "Pause timer";
-  }
-};
-function finish(done) {
-  clearInterval(tick);
-  tick = null;
-  $("#route").hidden = false;
-  $("#session").hidden = true;
-  sound(false);
-  clearView(false);
-  if (done)
-    panel(
-      "Journey complete",
-      "<p>Take a breath before you move on.</p><button class='white' data-panel='timer'>Another session</button>",
-    );
-}
-$("#end").onclick = () => finish(false);
