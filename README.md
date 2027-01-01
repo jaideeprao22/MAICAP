@@ -2,7 +2,7 @@
 
 ## Run
 
-Open `index.html` in a current browser or serve the folder with `python -m http.server 3000`. There are no required services, tracking scripts, remote assets or front-end dependencies.
+Open `index.html` in a current browser or serve the folder with `python -m http.server 3000`. There are no required services or front-end dependencies. The website counts page opens with Cloudflare Web Analytics (`visits.js`). On any other address, and in the offline build, it loads no tracking script and no remote asset.
 
 
 ## Loop and offline build
